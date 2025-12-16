@@ -1,0 +1,31 @@
+function v=Spanomaly(P,D,h,thetha,q,select)
+global x
+the=thetha*pi/180;
+v=zeros(length(x),1);
+% k = P
+% d = X
+% h = z
+% v = m
+if select==1
+    % 
+    for ii=1:length(x)
+        num = (2*z^2-x(ii))*sin(the)-3*z*x(ii)*cos(the);
+        den = (x(ii)^2+z^2)^q;
+        m(ii)=k*(z^3)*(num/den);
+        %v(ii)=P*((x(ii)-D)*cos(the)+h*sin(the))/((x(ii)-D)^2+h^2)^q;
+    end
+else
+    % inclined sheet
+    a=q;
+    for ii=1:length(x)
+        num = (z^2-x(ii)^2)*cos(the)+2*z*x(ii)*sin(the);
+        den = (x(ii)^2+z^2)^q;
+        m(ii)=k*num/den;
+
+        % op3=a*sin(the);
+        % op1(ii)=(x(ii)-D);
+        % op2=a*cos(the);
+        % v(ii)=P*log(((op1(ii)-op2)^2+(h-op3)^2)/((op1(ii)+op2)^2+(h+op3)^2));
+    end
+end
+    
